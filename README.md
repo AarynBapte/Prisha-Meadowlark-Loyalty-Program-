@@ -24,9 +24,7 @@ To see the phone layout on a laptop, open your browser's dev tools and switch on
 
 ## What's in the demo
 
-### Sign in / Join
-- Phone or email sign-in. Enter any valid number or email, then any 4-digit code. This creates a new member with 0 Moo Perks.
-- **Quick Demo Login as Maya (Tri-Valley Student)** jumps straight to a pre-loaded dashboard with **185 Moo Perks**.
+There is no login screen. The app opens straight into the dashboard of **Maya (Tri-Valley Student)**, a demo member who starts with **185 Moo Perks**.
 
 ### Member dashboard
 - **Digital member card** with a real, scannable QR code, the member's name, status and Moo Perks balance.
@@ -49,12 +47,12 @@ To see the phone layout on a laptop, open your browser's dev tools and switch on
   - Refer a Friend = +50 Moo Perks (uses the phone's share sheet, or copies the link on desktop)
 - **Recent activity** feed.
 
-Progress is saved in your browser's `localStorage`, so a refresh keeps your place. **Sign out** resets everything.
+Progress is saved in your browser's `localStorage`, so a refresh keeps your place. **Reset demo** (top right) puts Maya back to 185 Moo Perks.
 
 ## Files
 
 ```
-index.html            Markup for both screens
+index.html            Dashboard markup
 css/styles.css        Palette, type, layout, animations
 js/app.js             All demo logic and state
 js/vendor/qrcode.js   QR code generator (Kazuhiko Arase, MIT)

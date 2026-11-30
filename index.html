@@ -35,55 +35,8 @@
     </defs>
   </svg>
 
-  <!-- ============ SIGN IN ============ -->
-  <main id="screen-signin" class="screen screen--signin" aria-labelledby="signin-title">
-    <div class="signin">
-      <div class="signin__hero">
-        <div class="badge-est">Est. 1960s · Pleasanton, CA</div>
-        <svg class="signin__swirl" aria-hidden="true"><use href="#i-swirl"/></svg>
-        <p class="signin__kicker">Meadowlark Dairy presents</p>
-        <h1 id="signin-title" class="signin__title">Swirl<br/><em>Society</em></h1>
-        <p class="signin__tag">Nostalgic whirls in modern swirls. Earn <strong>Moo Perks</strong> every time you roll through the drive-thru.</p>
-      </div>
-
-      <section class="signin__card" aria-label="Sign in or join">
-        <h2 class="signin__h2">Sign in / Join Swirl Society</h2>
-        <div class="seg" role="tablist" aria-label="Sign-in method">
-          <button class="seg__btn is-active" role="tab" aria-selected="true" data-method="phone" type="button">Phone</button>
-          <button class="seg__btn" role="tab" aria-selected="false" data-method="email" type="button">Email</button>
-        </div>
-
-        <form id="signin-form" class="signin__form" novalidate>
-          <label class="field" id="field-contact">
-            <span class="field__label" id="contact-label">Mobile number</span>
-            <input id="contact-input" class="field__input" type="tel" inputmode="tel" autocomplete="tel" placeholder="(925) 555-0123" required />
-          </label>
-          <div id="code-step" class="code-step" hidden>
-            <label class="field">
-              <span class="field__label">4-digit code <small>(demo: any 4 digits)</small></span>
-              <input id="code-input" class="field__input field__input--code" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="• • • •" />
-            </label>
-          </div>
-          <p id="signin-error" class="field__error" role="alert"></p>
-          <button id="signin-submit" class="btn btn--primary btn--block" type="submit">Send my code</button>
-        </form>
-
-        <div class="divider"><span>or just look around</span></div>
-
-        <button id="demo-login" class="btn btn--demo btn--block" type="button">
-          <span class="btn--demo__avatar" aria-hidden="true">M</span>
-          <span>
-            <strong>Quick Demo Login as Maya</strong>
-            <small>Tri-Valley Student · 185 Moo Perks</small>
-          </span>
-        </button>
-        <p class="fineprint">No real messages are sent. This is a clickable mockup.</p>
-      </section>
-    </div>
-  </main>
-
   <!-- ============ DASHBOARD ============ -->
-  <div id="screen-dash" class="screen screen--dash" hidden>
+  <div id="screen-dash" class="screen screen--dash">
     <header class="topbar">
       <div class="topbar__brand">
         <svg class="topbar__logo" aria-hidden="true"><use href="#i-swirl"/></svg>
@@ -92,7 +45,7 @@
           <span class="topbar__sub">Meadowlark Dairy</span>
         </div>
       </div>
-      <button id="signout" class="btn btn--ghost btn--sm" type="button">Sign out</button>
+      <button id="reset-demo" class="btn btn--ghost btn--sm" type="button">Reset demo</button>
     </header>
 
     <main class="dash">

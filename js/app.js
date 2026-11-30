@@ -102,96 +102,18 @@
     };
   }
 
-  function makeMember(contact, method) {
-    var first = "Friend";
-    if (method === "email") {
-      var local = contact.split("@")[0].replace(/[^a-zA-Z]/g, " ").trim().split(/\s+/)[0] || "Friend";
-      first = local.charAt(0).toUpperCase() + local.slice(1).toLowerCase();
-    }
-    var digits = String(Math.floor(1000 + Math.random() * 9000));
-    return {
-      first: first, full: first === "Friend" ? "Swirl Member" : first, memberId: "MDLK-SS-" + digits,
-      perks: 0, isDemo: false, birthday: null, bdayClaimedYear: null,
-      redeemed: {}, earned: { spend: false, post: false, refer: false },
-      activity: [{ what: "Joined Swirl Society", pts: 0, ts: Date.now(), note: "Welcome" }]
-    };
-  }
-
   function statusFor(p) {
     var s = STATUSES[0];
     STATUSES.forEach(function (x) { if (p >= x.min) s = x; });
     return s.name;
   }
 
-  // ---------- screens ----------
-  function show(screen) {
-    $("#screen-signin").hidden = screen !== "signin";
-    $("#screen-dash").hidden = screen !== "dash";
-    window.scrollTo(0, 0);
-  }
-
-  // ---------- sign in ----------
-  var method = "phone", codeSent = false;
-
-  function setMethod(m) {
-    method = m; codeSent = false;
-    $$(".seg__btn").forEach(function (b) {
-      var on = b.dataset.method === m;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    var input = $("#contact-input");
-    input.value = "";
-    if (m === "phone") {
-      $("#contact-label").textContent = "Mobile number";
-      input.type = "tel"; input.inputMode = "tel"; input.autocomplete = "tel"; input.placeholder = "(925) 555-0123";
-    } else {
-      $("#contact-label").textContent = "Email";
-      input.type = "email"; input.inputMode = "email"; input.autocomplete = "email"; input.placeholder = "you@example.com";
-    }
-    $("#code-step").hidden = true;
-    $("#signin-submit").textContent = "Send my code";
-    $("#signin-error").textContent = "";
-  }
-
-  function validContact(v) {
-    if (method === "phone") return v.replace(/\D/g, "").length >= 10;
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  }
-
-  function onSubmit(e) {
-    e.preventDefault();
-    var err = $("#signin-error");
-    var contact = $("#contact-input").value.trim();
-    if (!validContact(contact)) {
-      err.textContent = method === "phone" ? "Enter a 10-digit mobile number." : "Enter a valid email address.";
-      return;
-    }
-    if (!codeSent) {
-      codeSent = true;
-      $("#code-step").hidden = false;
-      $("#signin-submit").textContent = "Verify & enter";
-      err.textContent = "";
-      toast("Code sent! (Demo: type any 4 digits)");
-      $("#code-input").focus();
-      return;
-    }
-    var code = $("#code-input").value.replace(/\D/g, "");
-    if (code.length !== 4) { err.textContent = "Enter the 4-digit code."; return; }
-    state = makeMember(contact, method);
-    save();
-    enterDash(true);
-  }
-
   // ---------- dashboard ----------
   var shownPerks = 0;
 
-  function enterDash(isNew) {
-    show("dash");
+  function enterDash() {
     shownPerks = state.perks;
     renderAll();
-    if (isNew && !state.isDemo) toast("Welcome to the Swirl Society! 🍦");
-    else if (state.isDemo) toast("Hi Maya! You have " + state.perks + " Moo Perks.");
   }
 
   function renderAll() {
@@ -582,15 +504,9 @@
 
   // ---------- wire up ----------
   function init() {
-    $$(".seg__btn").forEach(function (b) { b.addEventListener("click", function () { setMethod(b.dataset.method); }); });
-    $("#signin-form").addEventListener("submit", onSubmit);
-    $("#demo-login").addEventListener("click", function () { state = makeMaya(); save(); enterDash(false); });
-    $("#signout").addEventListener("click", function () {
-      clearInterval(countdownTimer);
-      state = null;
-      try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
-      setMethod("phone");
-      show("signin");
+    $("#reset-demo").addEventListener("click", function () {
+      state = makeMaya(); save(); enterDash(); window.scrollTo(0, 0);
+      toast("Demo reset. Maya is back to 185 Moo Perks.");
     });
     $("#scan-btn").addEventListener("click", onScan);
     $("#tiers").addEventListener("click", function (e) {
@@ -617,8 +533,9 @@
       ["card", "rewards", "perks", "earn"].forEach(function (id) { io.observe(document.getElementById(id)); });
     }
 
-    state = load();
-    if (state) enterDash(false); else show("signin");
+    state = load() || makeMaya();
+    save();
+    enterDash();
   }
 
   document.addEventListener("DOMContentLoaded", init);
