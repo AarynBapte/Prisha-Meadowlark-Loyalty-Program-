@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var STORE_KEY = "swirl-society-v1";
+  var STORE_KEY = "swirl-society-v2";
   var MAX_PERKS = 350;
 
   var TIERS = [
@@ -85,12 +85,12 @@
     try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
   }
 
-  function makeMaya() {
-    // Maya's birthday is always 5 days from today so the birthday-week claim is live in the demo.
+  function makePrisha() {
+    // Prisha's birthday is always 5 days from today so the birthday-week claim is live in the demo.
     var b = new Date(); b.setDate(b.getDate() + 5);
     var now = Date.now(), day = 86400000;
     return {
-      first: "Maya", full: "Maya Ramirez", memberId: "MDLK-TV-0185", perks: 185, isDemo: true,
+      first: "Prisha", full: "Prisha Chandra", memberId: "MDLK-TV-0185", perks: 185, isDemo: true,
       birthday: { m: b.getMonth(), d: b.getDate() }, bdayClaimedYear: null,
       redeemed: {}, earned: { spend: false, post: false, refer: false },
       activity: [
@@ -505,8 +505,8 @@
   // ---------- wire up ----------
   function init() {
     $("#reset-demo").addEventListener("click", function () {
-      state = makeMaya(); save(); enterDash(); window.scrollTo(0, 0);
-      toast("Demo reset. Maya is back to 185 Moo Perks.");
+      state = makePrisha(); save(); enterDash(); window.scrollTo(0, 0);
+      toast("Demo reset. Prisha is back to 185 Moo Perks.");
     });
     $("#scan-btn").addEventListener("click", onScan);
     $("#tiers").addEventListener("click", function (e) {
@@ -533,7 +533,7 @@
       ["card", "rewards", "perks", "earn"].forEach(function (id) { io.observe(document.getElementById(id)); });
     }
 
-    state = load() || makeMaya();
+    state = load() || makePrisha();
     save();
     enterDash();
   }

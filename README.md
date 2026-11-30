@@ -24,7 +24,7 @@ To see the phone layout on a laptop, open your browser's dev tools and switch on
 
 ## What's in the demo
 
-There is no login screen. The app opens straight into the dashboard of **Maya (Tri-Valley Student)**, a demo member who starts with **185 Moo Perks**.
+There is no login screen. The app opens straight into the dashboard of **Prisha Chandra (Tri-Valley Student)**, a demo member who starts with **185 Moo Perks**.
 
 ### Member dashboard
 - **Digital member card** with a real, scannable QR code, the member's name, status and Moo Perks balance.
@@ -39,7 +39,7 @@ There is no login screen. The app opens straight into the dashboard of **Maya (T
 
   Unlocked rewards get a button that shows a redemption code.
 - **Automatic perks**
-  - *Free Birthday Cone* with a live countdown. Maya's birthday is always set 5 days out, so the birthday-week claim button works in the demo. New members can add their birthday.
+  - *Free Birthday Cone* with a live countdown. Prisha Chandra's birthday is always set 5 days out, so the birthday-week claim button works in the demo. New members can add their birthday.
   - *PUSD Friday Night Student Perk*: 15% off Fridays 3–7 PM with Student ID. It shows "Live now" during that window, or when the next one starts, plus a pass to show at the counter.
 - **Earn More Moo Perks checklist**
   - $1 spent = 10 Moo Perks (type an order total and log it)
@@ -47,7 +47,7 @@ There is no login screen. The app opens straight into the dashboard of **Maya (T
   - Refer a Friend = +50 Moo Perks (uses the phone's share sheet, or copies the link on desktop)
 - **Recent activity** feed.
 
-Progress is saved in your browser's `localStorage`, so a refresh keeps your place. **Reset demo** (top right) puts Maya back to 185 Moo Perks.
+Progress is saved in your browser's `localStorage`, so a refresh keeps your place. **Reset demo** (top right) puts Prisha Chandra back to 185 Moo Perks.
 
 ## Files
 
